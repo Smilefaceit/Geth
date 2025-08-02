@@ -1,30 +1,39 @@
 # Geth
+
+## --- 操作前：请先用此命令确认您的新硬盘名称，并替换下面脚本中的 /dev/vdb ---
 ```bash
-# --- 操作前：请先用此命令确认您的新硬盘名称，并替换下面脚本中的 /dev/vdb ---
-sudo lsblk
-
-# 1. 为硬盘创建一个占满全部空间的 GPT 分区
-sudo parted /dev/vdb --script -- mklabel gpt mkpart primary ext4 0% 100%
-
-# 2. 在新分区 /dev/vdb1 上格式化为 ext4 文件系统
-sudo mkfs.ext4 /dev/vdb1
-
-# 3. 创建用于挂载的目录 /data
-sudo mkdir -p /data
-
-# 4. 将新分区挂载到 /data 目录
-sudo mount /dev/vdb1 /data
-
-# 5. 备份 fstab 文件以防万一
-sudo cp /etc/fstab /etc/fstab.bak
-
-# 6. 设置开机自动挂载 (使用 UUID 最为稳定可靠)
-UUID=$(sudo blkid -s UUID -o value /dev/vdb1) && echo "UUID=$UUID /data ext4 defaults 0 2" | sudo tee -a /etc/fstab
-
-# --- 操作后：再次检查，确认 /dev/vdb1 已成功挂载到 /data ---
 sudo lsblk
 ```
+## 1. 为硬盘创建一个占满全部空间的 GPT 分区
+```bash
+sudo parted /dev/vdb --script -- mklabel gpt mkpart primary ext4 0% 100%
+```
+## 2. 在新分区 /dev/vdb1 上格式化为 ext4 文件系统
+```bash
+sudo mkfs.ext4 /dev/vdb1
+```
 
+## 3. 创建用于挂载的目录 /data
+```bash
+sudo mkdir -p /data
+
+```
+## 4. 将新分区挂载到 /data 目录
+```bash
+sudo mount /dev/vdb1 /data
+```
+## 5. 备份 fstab 文件以防万一
+```bash
+sudo cp /etc/fstab /etc/fstab.bak
+```
+## 6. 设置开机自动挂载 (使用 UUID 最为稳定可靠)
+```bash
+UUID=$(sudo blkid -s UUID -o value /dev/vdb1) && echo "UUID=$UUID /data ext4 defaults 0 2" | sudo tee -a /etc/fstab
+```
+## --- 操作后：再次检查，确认 /dev/vdb1 已成功挂载到 /data ---
+```bash
+sudo lsblk
+```
 
 ```bash
 # 为执行层和共识层创建数据目录
